@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-export type Language = "en" | "es";
+export type Language = "en" | "es" | "pt";
 
 type LanguageContextValue = {
   lang: Language;
@@ -22,7 +22,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = "vamo.lang";
 
 function isLanguage(value: unknown): value is Language {
-  return value === "en" || value === "es";
+  return value === "en" || value === "es" || value === "pt";
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
@@ -49,8 +49,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleLang = useCallback(() => {
-    setLang(lang === "en" ? "es" : "en");
+    const nextLanguage: Record<Language, Language> = {
+      en: "es",
+      es: "pt",
+      pt: "en",
+    };
+    setLang(nextLanguage[lang]);
   }, [lang, setLang]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  }, [lang]);
 
   const value = useMemo(
     () => ({

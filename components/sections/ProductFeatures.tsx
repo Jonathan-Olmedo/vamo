@@ -123,6 +123,13 @@ export function ProductFeatures() {
             >
               {t("productFeatures.intro2")}
             </p>
+
+            <p
+              className="text-base md:text-lg text-[#1e2f59] text-center max-w-3xl"
+              style={{ fontWeight: 500 }}
+            >
+              {t("productFeatures.intro3")}
+            </p>
             <p
               className="text-xs md:text-sm text-[#1e2f59]/50 text-center max-w-3xl italic"
               style={{ fontWeight: 400 }}

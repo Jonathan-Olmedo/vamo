@@ -178,6 +178,18 @@ export function Navbar() {
             >
               {t("nav.language.es")}
             </button>
+            <button
+              type="button"
+              onClick={() => setLang("pt")}
+              className={`px-3 py-1.5 text-sm rounded-full transition-colors ${
+                lang === "pt"
+                  ? "bg-white text-[#1e2f59]"
+                  : "text-white hover:bg-white/10"
+              }`}
+              aria-pressed={lang === "pt"}
+            >
+              {t("nav.language.pt")}
+            </button>
           </div>
         </div>
 
@@ -269,6 +281,18 @@ export function Navbar() {
                 aria-pressed={lang === "es"}
               >
                 {t("nav.language.es")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("pt")}
+                className={`px-3 py-2 text-sm rounded-full transition-colors ${
+                  lang === "pt"
+                    ? "bg-white text-[#1e2f59]"
+                    : "text-white hover:bg-white/10"
+                }`}
+                aria-pressed={lang === "pt"}
+              >
+                {t("nav.language.pt")}
               </button>
             </div>
           </div>

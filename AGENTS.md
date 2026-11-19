@@ -15,7 +15,7 @@ Este sitio usa Next.js 16, App Router, React 19, TypeScript y Tailwind CSS 4. La
 
 ## Estilo de código y convenciones de nombres
 
-Usa sangría de dos espacios, punto y coma y comillas dobles. Nombra componentes y archivos con PascalCase (`CookieConsent.tsx`), hooks con el prefijo `use` (`useT.ts`) y utilidades con camelCase. Prefiere exportaciones con nombre y el alias `@/` para importaciones desde la raíz. Define estilos con Tailwind o `app/globals.css`; conserva el diseño adaptable y las etiquetas accesibles. Refleja los cambios de texto en `components/i18n/en.ts` y `es.ts`.
+Usa sangría de dos espacios, punto y coma y comillas dobles. Nombra componentes y archivos con PascalCase (`CookieConsent.tsx`), hooks con el prefijo `use` (`useT.ts`) y utilidades con camelCase. Prefiere exportaciones con nombre y el alias `@/` para importaciones desde la raíz. Define estilos con Tailwind o `app/globals.css`; conserva el diseño adaptable y las etiquetas accesibles. Refleja los cambios de texto en `components/i18n/en.ts`, `es.ts` y `pt.ts`.
 
 ## Pautas para pruebas
 
