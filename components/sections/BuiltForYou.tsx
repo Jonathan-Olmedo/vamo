@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { useContactModal } from "@/components/ContactModalProvider";
 import { useT } from "@/components/i18n/useT";
 
 export function BuiltForYou() {
+  const { openModal } = useContactModal();
   const { t, lang } = useT();
 
   return (
@@ -46,6 +48,15 @@ export function BuiltForYou() {
           <p className="text-white/80 text-sm md:text-base leading-relaxed max-w-xl">
             {t("builtForYou.body")}
           </p>
+
+          <button
+            type="button"
+            className="flex h-[48px] sm:h-[52px] items-center justify-center px-6 sm:px-7 rounded-full border-2 border-[#e1f2bd] text-[#e1f2bd] text-sm md:text-base hover:bg-[#e1f2bd] hover:text-[#1e2f59] transition-all whitespace-nowrap w-full sm:w-auto"
+            style={{ fontWeight: 500 }}
+            onClick={() => openModal("worker")}
+          >
+            {t("builtForYou.cta")}
+          </button>
 
         </div>
       </div>

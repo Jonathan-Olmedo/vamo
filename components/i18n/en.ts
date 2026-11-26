@@ -129,9 +129,10 @@ export const en = {
   },
   builtForYou: {
     tag: "Built for the workforce banks forgot",
-    title: "No more paper checks. ITIN accepted. No cost to employer.",
+    title: "Built for you. Earn here. Provide there.",
     body:
-      "Vamo is financial infrastructure designed for the Latino workforce. Culturally relevant, legally compliant and provided through fully licensed, FDIC-insured banking partners, with direct deposit just like any other bank account. No extra work required.",
+      "VAMO's digital banking platform gives you an FDIC-insured account, a free Mastercard® debit card, and Family Wallet™ — built for people who work hard here and take care of family across the globe. Use an ITIN or an SSN — an SSN is not required. No credit check, no bank visit. More of your pay stays with you and the people who count on you. And your account is private: your employer can't see your balance or your activity, and we never sell your information.",
+    cta: "Sign up to start",
   },
   beforeAfter: {
     tag: "BEFORE VAMO, AFTER VAMO",
@@ -352,6 +353,102 @@ export const en = {
       invalidEmail: "Please enter a valid email address",
       emailRequired: "Email address is required",
       companyRequired: "Company name is required",
+    },
+  },
+  privacyPolicy: {
+    title: "Privacy Policy",
+    lastModified: "Last Modified: July 16, 2026",
+    onThisPage: "On this page",
+    intro:
+      "Vamo (\"Vamo,\" \"we,\" \"us,\" or \"our\") is operated by The Digital Collective, LLC, a limited liability company domiciled in the State of Wyoming. This Privacy Policy explains how we collect, use, and protect your information when you visit or use vamo.cash (the \"Site\").",
+    sections: {
+      information: {
+        title: "Information We Collect",
+        paragraphs: [
+          "When you register, place an order, subscribe to our newsletter, or otherwise interact with the Site, we collect personally identifiable information including but not limited to: name, email address, phone number, and payment details.",
+          "You may browse the Site anonymously if you choose.",
+        ],
+      },
+      use: {
+        title: "Use of Your Information",
+        intro: "We may use the information we collect for the following purposes:",
+        items: [
+          "Personalization of your user experience",
+          "Website improvement",
+          "Improved customer service",
+          "Transaction processing",
+          "Administering contests, promotions, and surveys",
+          "Sending periodic emails with updates and promotions",
+        ],
+        noteLabel: "Note:",
+        note: "Unsubscribe instructions are included in each email.",
+      },
+      security: {
+        title: "Data Security",
+        paragraphs: [
+          "Various security measures, including SSL technology, protect your data.",
+          "Only authorized personnel have access to your sensitive information.",
+          "We retain information for recurring payments beyond 60 days only if you opt in.",
+        ],
+      },
+      cookies: {
+        title: "Cookies",
+        paragraphs: [
+          "We employ cookies to enhance your user experience and collect analytics.",
+          "You can opt out through your browser settings, though some features of the Site may not function properly.",
+        ],
+      },
+      disclosure: {
+        title: "Disclosure to Third Parties",
+        paragraphs: [
+          "We do not sell or trade your personally identifiable information, but we may share it with trusted third parties who assist us in operating the Site and conducting our business.",
+          "We may disclose information when required to comply with legal requirements.",
+        ],
+      },
+      organizationalChanges: {
+        title: "In Case of Organizational Changes",
+        paragraphs: [
+          "If The Digital Collective, LLC undergoes an organizational change such as a merger or acquisition, your data may be transferred to the new entity.",
+        ],
+      },
+      thirdPartyLinks: {
+        title: "Third-Party Links",
+        paragraphs: [
+          "The Site may offer third-party products or services; we are not responsible for the privacy policies of those third parties.",
+        ],
+      },
+      compliance: {
+        title: "Compliance",
+        paragraphs: [
+          "We comply with the California Online Privacy Protection Act (CalOPPA) and the Children's Online Privacy Protection Act (COPPA).",
+        ],
+      },
+      onlineOnly: {
+        title: "Online Only",
+        paragraphs: [
+          "This policy applies only to information collected through the Site.",
+        ],
+      },
+      terms: {
+        title: "Terms and Conditions",
+        paragraphs: [
+          "Please also review our Terms and Conditions, which govern the use of the Site.",
+        ],
+      },
+      consent: {
+        title: "Consent",
+        paragraphs: ["By using the Site, you consent to this Privacy Policy."],
+      },
+      changes: {
+        title: "Changes to this Policy",
+        paragraphs: [
+          "Any updates to this Privacy Policy will be posted on this page.",
+        ],
+      },
+      contact: {
+        title: "Contact Us",
+        body: "If you have any questions about this Privacy Policy, please contact us:",
+      },
     },
   },
   cookieConsent: {
