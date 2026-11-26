@@ -129,10 +129,10 @@ export const es = {
   },
   builtForYou: {
     tag: "Diseñado para mejorar la calidad de vida de la fuerza laboral que los bancos olvidaron",
-    title:
-      "Basta de recibir tu pago mensual en cheques. Aceptamos aperturas de cuenta con un número ITIN. Este servicio es sin costo para el empleador.",
+    title: "Hecho para ti. Gana aquí. Apoya allá.",
     body:
-      "Vamo es una plataforma financiera diseñada para la fuerza laboral latina. VAMO es un producto relevante dentro de la cultura latina, constituido legalmente bajo las normas de USA y del FDIC y con el respaldo de socios bancarios americanos y asegurados por la FDIC.",
+      "VAMO te da una cuenta bancaria asegurada por la FDIC, una tarjeta de débito Mastercard® gratis y acceso a Family Wallet™. Es para quienes trabajan aquí y cuidan a su familia en cualquier parte del mundo. Puedes abrir tu cuenta con un ITIN o un SSN, sin revisión de crédito y sin ir al banco. Así, más de lo que ganas se queda contigo y con tu familia. Tu cuenta es solo tuya. Tu empleador no puede ver tu saldo ni tus movimientos, y nunca vendemos tu información.",
+    cta: "Inscríbete para empezar",
   },
   beforeAfter: {
     tag: "Antes y después de VAMO",
@@ -363,6 +363,104 @@ export const es = {
       invalidEmail: "Ingresa una dirección de correo válida",
       emailRequired: "El correo electrónico es obligatorio",
       companyRequired: "El nombre de la empresa es obligatorio",
+    },
+  },
+  privacyPolicy: {
+    title: "Política de Privacidad",
+    lastModified: "Última modificación: 16 de julio de 2026",
+    onThisPage: "En esta página",
+    intro:
+      "Vamo (\"Vamo\", \"nosotros\", \"nos\" o \"nuestro\") es operado por The Digital Collective, LLC, una sociedad de responsabilidad limitada domiciliada en el estado de Wyoming. Esta Política de Privacidad explica cómo recopilamos, utilizamos y protegemos tu información cuando visitas o utilizas vamo.cash (el \"Sitio\").",
+    sections: {
+      information: {
+        title: "Información que recopilamos",
+        paragraphs: [
+          "Cuando te registras, realizas un pedido, te suscribes a nuestro boletín o interactúas de cualquier otra forma con el Sitio, recopilamos información de identificación personal que incluye, entre otros datos, tu nombre, correo electrónico, número de teléfono e información de pago.",
+          "Puedes navegar por el Sitio de forma anónima si así lo deseas.",
+        ],
+      },
+      use: {
+        title: "Uso de tu información",
+        intro: "Podemos utilizar la información recopilada para los siguientes fines:",
+        items: [
+          "Personalizar tu experiencia",
+          "Mejorar el sitio web",
+          "Mejorar el servicio al cliente",
+          "Procesar transacciones",
+          "Administrar concursos, promociones y encuestas",
+          "Enviar correos electrónicos periódicos con novedades y promociones",
+        ],
+        noteLabel: "Nota:",
+        note: "Cada correo electrónico incluye instrucciones para cancelar la suscripción.",
+      },
+      security: {
+        title: "Seguridad de los datos",
+        paragraphs: [
+          "Diversas medidas de seguridad, incluida la tecnología SSL, protegen tus datos.",
+          "Solo el personal autorizado tiene acceso a tu información confidencial.",
+          "Conservamos la información para pagos recurrentes durante más de 60 días únicamente si das tu consentimiento.",
+        ],
+      },
+      cookies: {
+        title: "Cookies",
+        paragraphs: [
+          "Utilizamos cookies para mejorar tu experiencia y recopilar datos analíticos.",
+          "Puedes rechazarlas desde la configuración de tu navegador, aunque algunas funciones del Sitio podrían no funcionar correctamente.",
+        ],
+      },
+      disclosure: {
+        title: "Divulgación a terceros",
+        paragraphs: [
+          "No vendemos ni intercambiamos tu información de identificación personal, pero podemos compartirla con terceros de confianza que nos ayudan a operar el Sitio y gestionar nuestro negocio.",
+          "Podemos divulgar información cuando sea necesario para cumplir con requisitos legales.",
+        ],
+      },
+      organizationalChanges: {
+        title: "En caso de cambios organizativos",
+        paragraphs: [
+          "Si The Digital Collective, LLC atraviesa un cambio organizativo, como una fusión o adquisición, tus datos podrían transferirse a la nueva entidad.",
+        ],
+      },
+      thirdPartyLinks: {
+        title: "Enlaces de terceros",
+        paragraphs: [
+          "El Sitio puede ofrecer productos o servicios de terceros; no somos responsables de las políticas de privacidad de dichos terceros.",
+        ],
+      },
+      compliance: {
+        title: "Cumplimiento normativo",
+        paragraphs: [
+          "Cumplimos con la Ley de Protección de la Privacidad en Línea de California (CalOPPA) y la Ley de Protección de la Privacidad Infantil en Línea (COPPA).",
+        ],
+      },
+      onlineOnly: {
+        title: "Aplicación exclusiva en línea",
+        paragraphs: [
+          "Esta política se aplica únicamente a la información recopilada a través del Sitio.",
+        ],
+      },
+      terms: {
+        title: "Términos y condiciones",
+        paragraphs: [
+          "Consulta también nuestros Términos y condiciones, que regulan el uso del Sitio.",
+        ],
+      },
+      consent: {
+        title: "Consentimiento",
+        paragraphs: [
+          "Al utilizar el Sitio, aceptas esta Política de Privacidad.",
+        ],
+      },
+      changes: {
+        title: "Cambios en esta política",
+        paragraphs: [
+          "Cualquier actualización de esta Política de Privacidad se publicará en esta página.",
+        ],
+      },
+      contact: {
+        title: "Contáctanos",
+        body: "Si tienes preguntas sobre esta Política de Privacidad, comunícate con nosotros:",
+      },
     },
   },
   cookieConsent: {

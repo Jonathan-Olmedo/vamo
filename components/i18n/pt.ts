@@ -127,6 +127,13 @@ export const pt = {
       services: "Serviços",
     },
   },
+  builtForYou: {
+    tag: "Feito para os trabalhadores que os bancos esqueceram",
+    title: "Feito para você. Ganhe aqui. Cuide de quem está lá.",
+    body:
+      "A plataforma de banco digital VAMO oferece a você uma conta com seguro do FDIC, um cartão de débito Mastercard® grátis e o Family Wallet™ — tudo feito para quem trabalha duro aqui e cuida da família em qualquer lugar do mundo. O SSN não é obrigatório; você pode usar o seu ITIN. Sem consulta de crédito, sem ir ao banco. Mais do seu salário fica com você e com quem conta com você. E sua conta é privada: seu empregador não pode ver seu saldo nem suas movimentações, e nunca vendemos suas informações.",
+    cta: "Cadastre-se para começar",
+  },
   beforeAfter: {
     tag: "Antes e depois do VAMO",
     title: "Pare de pagar para usar seu próprio dinheiro",
@@ -284,6 +291,140 @@ export const pt = {
       "Para abrir uma conta, é preciso verificar sua identidade. A aprovação depende dessa verificação e do cumprimento dos requisitos de elegibilidade.",
       "Aplicam-se tarifas e condições. Para mais detalhes, consulte a Tabela de Tarifas do VAMO, os Termos de Serviço, a Política de Privacidade, o Aviso sobre Comunicações Eletrônicas (E-Sign) e o Contrato do Titular do Cartão.",
     ],
+  },
+  contactModal: {
+    close: "Fechar",
+    workerTitle: "Conte ao seu empregador sobre o Vamo",
+    employerTitle: "Vamos falar sobre o Vamo",
+    workerSubtitle:
+      "Preencha o formulário e entraremos em contato com seu empregador em seu nome.",
+    employerSubtitle:
+      "Entre em contato com nossa equipe para saber como o Vamo pode beneficiar sua força de trabalho.",
+    thankYouTitle: "Agradecemos!",
+    thankYouBody: "Entraremos em contato em breve.",
+    fields: {
+      fullName: "Nome completo",
+      email: "Endereço de e-mail",
+      company: "Nome da empresa",
+      phone: "Número de telefone",
+      message: "Mensagem",
+    },
+    placeholders: {
+      fullName: "João da Silva",
+      email: "joao@exemplo.com",
+      companyWorker: "Nome do seu empregador",
+      companyEmployer: "Nome da sua empresa",
+      phone: "(555) 123-4567",
+      messageWorker:
+        "Conte por que você gostaria que seu empregador oferecesse o Vamo...",
+      messageEmployer:
+        "Conte sobre sua força de trabalho e como podemos ajudar...",
+    },
+    submit: "Enviar",
+    validation: {
+      fullNameRequired: "O nome completo é obrigatório",
+      invalidEmail: "Insira um endereço de e-mail válido",
+      emailRequired: "O endereço de e-mail é obrigatório",
+      companyRequired: "O nome da empresa é obrigatório",
+    },
+  },
+  privacyPolicy: {
+    title: "Política de Privacidade",
+    lastModified: "Última modificação: 16 de julho de 2026",
+    onThisPage: "Nesta página",
+    intro:
+      "Vamo (\"Vamo\", \"nós\", \"nos\" ou \"nosso\") é operado pela The Digital Collective, LLC, uma sociedade de responsabilidade limitada domiciliada no estado de Wyoming. Esta Política de Privacidade explica como coletamos, usamos e protegemos suas informações quando você visita ou usa vamo.cash (o \"Site\").",
+    sections: {
+      information: {
+        title: "Informações que coletamos",
+        paragraphs: [
+          "Quando você se cadastra, faz um pedido, assina nosso boletim informativo ou interage de qualquer outra forma com o Site, coletamos informações de identificação pessoal que incluem, entre outros dados, seu nome, endereço de e-mail, número de telefone e informações de pagamento.",
+          "Você pode navegar pelo Site de forma anônima, se preferir.",
+        ],
+      },
+      use: {
+        title: "Uso das suas informações",
+        intro: "Podemos usar as informações coletadas para as seguintes finalidades:",
+        items: [
+          "Personalizar sua experiência",
+          "Melhorar o site",
+          "Melhorar o atendimento ao cliente",
+          "Processar transações",
+          "Administrar concursos, promoções e pesquisas",
+          "Enviar e-mails periódicos com novidades e promoções",
+        ],
+        noteLabel: "Observação:",
+        note: "Todos os e-mails incluem instruções para cancelar a assinatura.",
+      },
+      security: {
+        title: "Segurança dos dados",
+        paragraphs: [
+          "Diversas medidas de segurança, incluindo a tecnologia SSL, protegem seus dados.",
+          "Somente pessoas autorizadas têm acesso às suas informações confidenciais.",
+          "Mantemos as informações para pagamentos recorrentes por mais de 60 dias somente com o seu consentimento.",
+        ],
+      },
+      cookies: {
+        title: "Cookies",
+        paragraphs: [
+          "Usamos cookies para melhorar sua experiência e coletar dados analíticos.",
+          "Você pode recusá-los nas configurações do navegador, embora alguns recursos do Site possam não funcionar corretamente.",
+        ],
+      },
+      disclosure: {
+        title: "Divulgação a terceiros",
+        paragraphs: [
+          "Não vendemos nem negociamos suas informações de identificação pessoal, mas podemos compartilhá-las com terceiros de confiança que nos ajudam a operar o Site e administrar nossos negócios.",
+          "Podemos divulgar informações quando necessário para cumprir exigências legais.",
+        ],
+      },
+      organizationalChanges: {
+        title: "Em caso de mudanças organizacionais",
+        paragraphs: [
+          "Se a The Digital Collective, LLC passar por uma mudança organizacional, como uma fusão ou aquisição, seus dados poderão ser transferidos para a nova entidade.",
+        ],
+      },
+      thirdPartyLinks: {
+        title: "Links de terceiros",
+        paragraphs: [
+          "O Site pode oferecer produtos ou serviços de terceiros; não somos responsáveis pelas políticas de privacidade desses terceiros.",
+        ],
+      },
+      compliance: {
+        title: "Conformidade",
+        paragraphs: [
+          "Cumprimos a Lei de Proteção da Privacidade Online da Califórnia (CalOPPA) e a Lei de Proteção da Privacidade Online das Crianças (COPPA).",
+        ],
+      },
+      onlineOnly: {
+        title: "Aplicação exclusiva online",
+        paragraphs: [
+          "Esta política se aplica somente às informações coletadas por meio do Site.",
+        ],
+      },
+      terms: {
+        title: "Termos e Condições",
+        paragraphs: [
+          "Consulte também nossos Termos e Condições, que regem o uso do Site.",
+        ],
+      },
+      consent: {
+        title: "Consentimento",
+        paragraphs: [
+          "Ao usar o Site, você concorda com esta Política de Privacidade.",
+        ],
+      },
+      changes: {
+        title: "Alterações nesta Política",
+        paragraphs: [
+          "Todas as atualizações desta Política de Privacidade serão publicadas nesta página.",
+        ],
+      },
+      contact: {
+        title: "Fale conosco",
+        body: "Se tiver dúvidas sobre esta Política de Privacidade, entre em contato conosco:",
+      },
+    },
   },
   cookieConsent: {
     title: "Preferências de cookies",
