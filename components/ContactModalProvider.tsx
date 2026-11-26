@@ -32,12 +32,16 @@ export function ContactModalProvider({
     setIsOpen(true);
   }, []);
 
+  const closeModal = useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
   return (
     <ContactModalContext.Provider value={{ openModal }}>
       {children}
       <ContactModal
         isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
+        onClose={closeModal}
         type={modalType}
       />
     </ContactModalContext.Provider>

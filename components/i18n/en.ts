@@ -12,6 +12,14 @@ export const en = {
       pt: "Português",
     },
   },
+  accessibility: {
+    skipToContent: "Skip to content",
+    mainNavigation: "Main navigation",
+    scrollToTop: "Vamo — scroll to top",
+    goToHome: "Vamo — go to home",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+  },
   hero: {
     titleLine1: "Your paycheck.",
     titleLine2: "Your money.",
@@ -347,6 +355,7 @@ export const en = {
     },
   },
   cookieConsent: {
+    title: "Cookie preferences",
     message:
       "We use cookies to analyze site traffic and improve your experience. By clicking “Accept,” you consent to our use of analytics cookies.",
     privacyLink: "Privacy Policy",

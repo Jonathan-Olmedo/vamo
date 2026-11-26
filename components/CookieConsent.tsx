@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useT } from "@/components/i18n/useT";
 import {
   COOKIE_CONSENT_STORAGE_KEY,
@@ -29,6 +29,8 @@ export function CookieConsent() {
   const { t } = useT();
   const [consent, setConsent] = useState<CookieConsentValue | null>(null);
   const [mounted, setMounted] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -45,6 +47,7 @@ export function CookieConsent() {
   // Allow visitors to reopen the banner to change/withdraw their choice.
   useEffect(() => {
     const reopen = () => {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
       try {
         window.localStorage.removeItem(COOKIE_CONSENT_STORAGE_KEY);
       } catch {
@@ -58,6 +61,7 @@ export function CookieConsent() {
   }, []);
 
   const decide = (value: CookieConsentValue) => {
+    const elementToRestore = previousFocusRef.current;
     setConsent(value);
     try {
       window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, value);
@@ -69,21 +73,46 @@ export function CookieConsent() {
     } else {
       disableHubSpotTracking();
     }
+
+    window.requestAnimationFrame(() => {
+      elementToRestore?.focus();
+      previousFocusRef.current = null;
+    });
   };
 
   const showBanner = mounted && consent === null;
+
+  useEffect(() => {
+    if (!showBanner) return;
+
+    if (!previousFocusRef.current) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
+    }
+
+    const frameId = window.requestAnimationFrame(() => {
+      dialogRef.current?.focus();
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [showBanner]);
 
   if (!showBanner) return null;
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
+      tabIndex={-1}
       aria-live="polite"
-      aria-label="Cookie consent"
-      className="fixed bottom-0 left-0 right-0 z-[100] px-4 pb-4 md:px-6 md:pb-6"
+      aria-label={t("cookieConsent.title")}
+      aria-describedby="cookie-consent-message"
+      className="fixed bottom-0 left-0 right-0 z-[100] px-4 pb-4 focus:outline-none md:px-6 md:pb-6"
     >
       <div className="mx-auto max-w-[1100px] rounded-2xl bg-white shadow-[0_8px_40px_rgba(30,47,89,0.18)] border border-[#1e2f59]/10 p-5 md:p-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
-        <p className="text-[14px] leading-[1.6] text-[#1e2f59]/90 flex-1">
+        <p
+          id="cookie-consent-message"
+          className="text-[14px] leading-[1.6] text-[#1e2f59]/90 flex-1"
+        >
           {t("cookieConsent.message")}{" "}
           <Link
             href="/privacy-policy"

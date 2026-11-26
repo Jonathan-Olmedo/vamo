@@ -33,6 +33,12 @@
     @apply border-border;
   }
 
+  :where(a, button, input, textarea, select, summary, [role="button"]):focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #1e2f59;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
   }
@@ -40,6 +46,13 @@
   html {
     font-size: var(--font-size);
     scroll-behavior: smooth;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, textarea, select, summary, [role="button"]):focus-visible {
+    outline: 2px solid CanvasText;
+    box-shadow: none;
   }
 }
 
@@ -55,4 +68,23 @@
 
 .animate-scroll-left {
   animation: scroll-left 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-scroll-left {
+    animation: none;
+    transform: none;
+  }
 }

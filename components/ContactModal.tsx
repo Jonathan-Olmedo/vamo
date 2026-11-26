@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useT } from "@/components/i18n/useT";
@@ -14,8 +14,68 @@ interface ContactModalProps {
 
 export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
   const [submitted, setSubmitted] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const lastFocusedSubmitRef = useRef(0);
   const isWorker = type === "worker";
   const { t } = useT();
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const frameId = window.requestAnimationFrame(() => {
+      modalRef.current?.querySelector<HTMLElement>("input, textarea, select")?.focus();
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !modalRef.current) return;
+
+      const focusableElements = Array.from(
+        modalRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.offsetParent !== null);
+
+      if (focusableElements.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      const activeElement = document.activeElement;
+
+      if (event.shiftKey && activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      } else if (!modalRef.current.contains(activeElement)) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen, onClose]);
 
   const validationSchema = Yup.object({
     name: Yup.string().required(t("contactModal.validation.fullNameRequired")),
@@ -49,6 +109,32 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
     },
   });
 
+  useEffect(() => {
+    if (formik.submitCount === 0) {
+      lastFocusedSubmitRef.current = 0;
+      return;
+    }
+
+    if (
+      !isOpen ||
+      formik.submitCount <= lastFocusedSubmitRef.current ||
+      Object.keys(formik.errors).length === 0
+    ) {
+      return;
+    }
+
+    const firstInvalidField = Object.keys(formik.errors)[0];
+    const frameId = window.requestAnimationFrame(() => {
+      modalRef.current
+        ?.querySelector<HTMLElement>(`[name="${firstInvalidField}"]`)
+        ?.focus();
+    });
+
+    lastFocusedSubmitRef.current = formik.submitCount;
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [formik.errors, formik.submitCount, isOpen]);
+
   if (!isOpen) return null;
 
   const title = isWorker
@@ -59,11 +145,14 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
     : t("contactModal.employerSubtitle");
 
   const inputClass = (field: keyof typeof formik.values) =>
-    `w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#95d904] focus:border-transparent transition-all text-sm md:text-base ${
+    `w-full px-4 py-3 border rounded-lg transition-all text-sm md:text-base ${
       formik.touched[field] && formik.errors[field]
         ? "border-red-400"
         : "border-gray-300"
     }`;
+
+  const hasError = (field: keyof typeof formik.values) =>
+    Boolean(formik.touched[field] && formik.errors[field]);
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4">
@@ -76,6 +165,7 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
 
       {/* Modal */}
       <div
+        ref={modalRef}
         className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
         role="dialog"
         aria-modal="true"
@@ -129,7 +219,8 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                   htmlFor="name"
                   className="block text-sm font-medium text-[#1e2f59] mb-1.5"
                 >
-                  {t("contactModal.fields.fullName")} <span className="text-red-500">*</span>
+                  {t("contactModal.fields.fullName")} {" "}
+                  <span className="text-red-500" aria-hidden="true">*</span>
                 </label>
                 <input
                   type="text"
@@ -140,9 +231,14 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                   onBlur={formik.handleBlur}
                   className={inputClass("name")}
                   placeholder={t("contactModal.placeholders.fullName")}
+                  aria-required="true"
+                  aria-invalid={hasError("name")}
+                  aria-describedby={hasError("name") ? "name-error" : undefined}
                 />
                 {formik.touched.name && formik.errors.name && (
-                  <p className="mt-1.5 text-xs text-red-500">{formik.errors.name}</p>
+                  <p id="name-error" role="alert" className="mt-1.5 text-xs text-red-500">
+                    {formik.errors.name}
+                  </p>
                 )}
               </div>
 
@@ -152,7 +248,8 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                   htmlFor="email"
                   className="block text-sm font-medium text-[#1e2f59] mb-1.5"
                 >
-                  {t("contactModal.fields.email")} <span className="text-red-500">*</span>
+                  {t("contactModal.fields.email")} {" "}
+                  <span className="text-red-500" aria-hidden="true">*</span>
                 </label>
                 <input
                   type="email"
@@ -163,9 +260,14 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                   onBlur={formik.handleBlur}
                   className={inputClass("email")}
                   placeholder={t("contactModal.placeholders.email")}
+                  aria-required="true"
+                  aria-invalid={hasError("email")}
+                  aria-describedby={hasError("email") ? "email-error" : undefined}
                 />
                 {formik.touched.email && formik.errors.email && (
-                  <p className="mt-1.5 text-xs text-red-500">{formik.errors.email}</p>
+                  <p id="email-error" role="alert" className="mt-1.5 text-xs text-red-500">
+                    {formik.errors.email}
+                  </p>
                 )}
               </div>
 
@@ -175,7 +277,9 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                   htmlFor="company"
                   className="block text-sm font-medium text-[#1e2f59] mb-1.5"
                 >
-                  {t("contactModal.fields.company")} {!isWorker && <span className="text-red-500">*</span>}
+                  {t("contactModal.fields.company")} {!isWorker && (
+                    <span className="text-red-500" aria-hidden="true">*</span>
+                  )}
                 </label>
                 <input
                   type="text"
@@ -185,6 +289,9 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   className={inputClass("company")}
+                  aria-required={!isWorker}
+                  aria-invalid={hasError("company")}
+                  aria-describedby={hasError("company") ? "company-error" : undefined}
                   placeholder={
                     isWorker
                       ? t("contactModal.placeholders.companyWorker")
@@ -192,7 +299,9 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                   }
                 />
                 {formik.touched.company && formik.errors.company && (
-                  <p className="mt-1.5 text-xs text-red-500">{formik.errors.company}</p>
+                  <p id="company-error" role="alert" className="mt-1.5 text-xs text-red-500">
+                    {formik.errors.company}
+                  </p>
                 )}
               </div>
 

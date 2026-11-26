@@ -12,6 +12,14 @@ export const pt = {
       pt: "Português",
     },
   },
+  accessibility: {
+    skipToContent: "Pular para o conteúdo",
+    mainNavigation: "Navegação principal",
+    scrollToTop: "Vamo — voltar ao início",
+    goToHome: "Vamo — ir para a página inicial",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
+  },
   hero: {
     titleLine1: "Seu salário.",
     titleLine2: "Seu dinheiro.",
@@ -276,5 +284,13 @@ export const pt = {
       "Para abrir uma conta, é preciso verificar sua identidade. A aprovação depende dessa verificação e do cumprimento dos requisitos de elegibilidade.",
       "Aplicam-se tarifas e condições. Para mais detalhes, consulte a Tabela de Tarifas do VAMO, os Termos de Serviço, a Política de Privacidade, o Aviso sobre Comunicações Eletrônicas (E-Sign) e o Contrato do Titular do Cartão.",
     ],
+  },
+  cookieConsent: {
+    title: "Preferências de cookies",
+    message:
+      "Usamos cookies para analisar o tráfego do site e melhorar sua experiência. Ao clicar em “Aceitar”, você concorda com o uso de cookies de análise.",
+    privacyLink: "Política de Privacidade",
+    accept: "Aceitar",
+    decline: "Recusar",
   },
 } as const;
