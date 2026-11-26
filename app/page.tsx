@@ -35,40 +35,46 @@ const Footer = dynamic(() =>
 
 export default function Home() {
   return (
-    <main className="bg-white flex flex-col items-start relative w-full min-h-screen overflow-x-hidden">
+    <>
       <Navbar />
-      <section id="hero" className="w-full">
-        <Hero />
-      </section>
-      <TickerBar />
-      <section id="before-after" className="w-full">
-        <BeforeAfterVamo />
-      </section>
-      <section id="why-vamo" className="w-full">
-        <ProblemSection />
-      </section>
-      <section id="product" className="w-full scroll-mt-20">
-        <ProductFeatures />
-      </section>
-      <section id="how-it-works" className="w-full scroll-mt-20">
-        <HowItWorks />
-      </section>
-      <section id="employers" className="w-full scroll-mt-20">
-        <ForEmployers />
-      </section>
-      <section id="built-for-you" className="w-full">
-        <BuiltForYou />
-      </section>
-      <section id="security" className="w-full scroll-mt-20">
-        <TrustSecurity />
-      </section>
-      <section id="industries" className="w-full scroll-mt-20">
-        <Industries />
-      </section>
-      <section id="cta" className="w-full scroll-mt-20">
-        <FinalCTA />
-      </section>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="bg-white flex flex-col items-start relative w-full min-h-screen overflow-x-hidden"
+      >
+        <section id="hero" className="w-full">
+          <Hero />
+        </section>
+        <TickerBar />
+        <section id="before-after" className="w-full">
+          <BeforeAfterVamo />
+        </section>
+        <section id="why-vamo" className="w-full">
+          <ProblemSection />
+        </section>
+        <section id="product" className="w-full scroll-mt-20">
+          <ProductFeatures />
+        </section>
+        <section id="how-it-works" className="w-full scroll-mt-20">
+          <HowItWorks />
+        </section>
+        <section id="employers" className="w-full scroll-mt-20">
+          <ForEmployers />
+        </section>
+        <section id="built-for-you" className="w-full">
+          <BuiltForYou />
+        </section>
+        <section id="security" className="w-full scroll-mt-20">
+          <TrustSecurity />
+        </section>
+        <section id="industries" className="w-full scroll-mt-20">
+          <Industries />
+        </section>
+        <section id="cta" className="w-full scroll-mt-20">
+          <FinalCTA />
+        </section>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

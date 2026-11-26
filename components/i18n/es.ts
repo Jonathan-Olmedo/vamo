@@ -12,6 +12,14 @@ export const es = {
       pt: "Português",
     },
   },
+  accessibility: {
+    skipToContent: "Saltar al contenido",
+    mainNavigation: "Navegación principal",
+    scrollToTop: "Vamo — volver al inicio",
+    goToHome: "Vamo — ir a la página principal",
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+  },
   hero: {
     titleLine1: "Tu sueldo.",
     titleLine2: "Tu dinero.",
@@ -358,6 +366,7 @@ export const es = {
     },
   },
   cookieConsent: {
+    title: "Preferencias de cookies",
     message:
       "Usamos cookies para analizar el tráfico del sitio y mejorar tu experiencia. Al hacer clic en “Aceptar,” consientes nuestro uso de cookies de analítica.",
     privacyLink: "Política de Privacidad",

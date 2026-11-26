@@ -48,11 +48,16 @@ function Section({
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="bg-white flex flex-col items-start relative w-full min-h-screen overflow-x-hidden">
+    <>
       <Navbar />
 
-      {/* Header band */}
-      <header className="w-full bg-gradient-to-b from-[#f4f8ee] to-white border-b border-[#1e2f59]/10 pt-[120px] md:pt-[140px] pb-10 md:pb-14">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="bg-white flex flex-col items-start relative w-full min-h-screen overflow-x-hidden"
+      >
+        {/* Header band */}
+        <header className="w-full bg-gradient-to-b from-[#f4f8ee] to-white border-b border-[#1e2f59]/10 pt-[120px] md:pt-[140px] pb-10 md:pb-14">
         <div className="mx-auto w-full max-w-[1120px] px-6 md:px-10">
           <span className="inline-block h-1 w-12 rounded-full bg-[#95d904] mb-5" />
           <h1 className="text-[36px] md:text-[52px] font-bold text-[#1e2f59] leading-[1.05]">
@@ -65,10 +70,10 @@ export default function PrivacyPolicyPage() {
             Last Modified: July 16, 2026
           </p>
         </div>
-      </header>
+        </header>
 
-      {/* Body: sticky table of contents + content */}
-      <div className="mx-auto w-full max-w-[1120px] px-6 md:px-10 py-12 md:py-16">
+        {/* Body: sticky table of contents + content */}
+        <div className="mx-auto w-full max-w-[1120px] px-6 md:px-10 py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-10 lg:gap-16">
           {/* Table of contents */}
           <aside className="hidden lg:block">
@@ -231,9 +236,10 @@ export default function PrivacyPolicyPage() {
             </Section>
           </div>
         </div>
-      </div>
+        </div>
+      </main>
 
       <Footer />
-    </main>
+    </>
   );
 }

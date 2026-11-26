@@ -62,9 +62,9 @@ export function HowItWorks() {
             {/* Header */}
             <div className="flex flex-col gap-4 md:gap-5 items-center lg:items-start text-center lg:text-left relative shrink-0 w-full">
               <SectionTag text={t("howItWorks.tag")} variant="light" />
-              <div className="font-semibold text-2xl md:text-4xl lg:text-[48px] text-white tracking-tight">
-                <p className="mb-0">{t("howItWorks.title")}</p>
-              </div>
+              <h2 className="font-semibold text-2xl md:text-4xl lg:text-[48px] text-white tracking-tight">
+                {t("howItWorks.title")}
+              </h2>
             </div>
 
             {/* Steps */}

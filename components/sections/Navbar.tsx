@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { useT } from "@/components/i18n/useT";
 
@@ -18,6 +18,8 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [mounted, setMounted] = useState(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const navLinks = [
     { label: t("nav.product"), href: "#product" },
@@ -68,6 +70,62 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!menuOpen || !mobileMenuRef.current) return;
+
+    const menu = mobileMenuRef.current;
+    const focusableSelector =
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const getFocusableElements = () => {
+      const menuElements = Array.from(
+        menu.querySelectorAll<HTMLElement>(focusableSelector)
+      ).filter((element) => element.offsetParent !== null);
+
+      return mobileMenuButtonRef.current
+        ? [mobileMenuButtonRef.current, ...menuElements]
+        : menuElements;
+    };
+
+    const frameId = window.requestAnimationFrame(() => {
+      menu.querySelector<HTMLElement>(focusableSelector)?.focus();
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+        mobileMenuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusableElements = getFocusableElements();
+      if (focusableElements.length === 0) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      const activeElement = document.activeElement;
+
+      if (event.shiftKey && activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      } else if (!focusableElements.includes(activeElement as HTMLElement)) {
+        event.preventDefault();
+        (focusableElements[1] ?? firstElement).focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
   const toggleMenu = useCallback(() => {
     setMenuOpen((prev) => !prev);
   }, []);
@@ -98,7 +156,7 @@ export function Navbar() {
     <nav
       className="fixed top-0 left-0 right-0 z-50 w-full"
       role="navigation"
-      aria-label="Main navigation"
+      aria-label={t("accessibility.mainNavigation")}
     >
       <div
         className={`content-stretch flex items-center justify-between px-4 md:px-12 lg:px-[80px] h-[72px] md:h-[80px] w-full transition-all duration-500 ${navBgClass}`}
@@ -112,7 +170,11 @@ export function Navbar() {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="h-[44px] relative shrink-0 w-[121px]"
-          aria-label={isHome ? "Vamo — scroll to top" : "Vamo — go to home"}
+          aria-label={
+            isHome
+              ? t("accessibility.scrollToTop")
+              : t("accessibility.goToHome")
+          }
         >
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <Image
@@ -210,11 +272,17 @@ export function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
+          ref={mobileMenuButtonRef}
           type="button"
           className="lg:hidden text-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-center relative z-10 cursor-pointer"
           onClick={toggleMenu}
-          aria-label="Toggle menu"
+          aria-label={
+            menuOpen
+              ? t("accessibility.closeMenu")
+              : t("accessibility.openMenu")
+          }
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation-menu"
         >
           <svg
             className="w-6 h-6 pointer-events-none"
@@ -244,6 +312,10 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       <div
+        ref={mobileMenuRef}
+        id="mobile-navigation-menu"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
         className={`lg:hidden transition-all duration-300 ${
           menuOpen
             ? "max-h-[calc(100dvh-72px)] opacity-100 overflow-y-auto"

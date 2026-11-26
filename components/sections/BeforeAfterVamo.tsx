@@ -78,15 +78,22 @@ const rows = [
   },
 ];
 
-function MobileRow({ row }: { row: typeof rows[0] }) {
+function MobileRow({ row, id }: { row: typeof rows[0]; id: string }) {
   const [open, setOpen] = useState(false);
   const { t } = useT();
+
+  const buttonId = `comparison-button-${id}`;
+  const panelId = `comparison-panel-${id}`;
 
   return (
     <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
       <button
+        id={buttonId}
+        type="button"
         className="w-full flex items-center justify-between px-4 py-4 text-left"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls={panelId}
       >
         <div className="flex items-center gap-3">
           <span className="text-slate-400 shrink-0">{row.icon}</span>
@@ -95,31 +102,37 @@ function MobileRow({ row }: { row: typeof rows[0] }) {
         <svg
           className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
+          aria-hidden="true"
+          focusable="false"
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
         </svg>
       </button>
 
-      {open && (
-        <div className="border-t border-[#f0f1f3]">
-          <div className="px-4 py-4 border-b border-[#f0f1f3] bg-red-50/40">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-50 border border-red-200 text-red-500 text-[10px] font-bold">✕</span>
-              <span className="text-xs font-bold text-red-500 uppercase tracking-widest">{t("beforeAfter.beforeLabel")}</span>
-            </div>
-            <p className="text-sm font-semibold text-slate-800">{row.before.title}</p>
-            <p className="mt-1 text-sm text-slate-500 leading-relaxed">{row.before.description}</p>
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        hidden={!open}
+        className="border-t border-[#f0f1f3]"
+      >
+        <div className="px-4 py-4 border-b border-[#f0f1f3] bg-red-50/40">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-50 border border-red-200 text-red-500 text-[10px] font-bold">✕</span>
+            <span className="text-xs font-bold text-red-500 uppercase tracking-widest">{t("beforeAfter.beforeLabel")}</span>
           </div>
-          <div className="px-4 py-4 bg-green-50/40">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#65a603] text-white text-[10px] font-bold">✓</span>
-              <span className="text-xs font-bold text-[#65a603] uppercase tracking-widest">{t("beforeAfter.afterLabel")}</span>
-            </div>
-            <p className="text-sm font-semibold text-[#65a603]">{row.after.title}</p>
-            <p className="mt-1 text-sm text-slate-500 leading-relaxed">{row.after.description}</p>
-          </div>
+          <p className="text-sm font-semibold text-slate-800">{row.before.title}</p>
+          <p className="mt-1 text-sm text-slate-500 leading-relaxed">{row.before.description}</p>
         </div>
-      )}
+        <div className="px-4 py-4 bg-green-50/40">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#65a603] text-white text-[10px] font-bold">✓</span>
+            <span className="text-xs font-bold text-[#65a603] uppercase tracking-widest">{t("beforeAfter.afterLabel")}</span>
+          </div>
+          <p className="text-sm font-semibold text-[#65a603]">{row.after.title}</p>
+          <p className="mt-1 text-sm text-slate-500 leading-relaxed">{row.after.description}</p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -218,7 +231,7 @@ export function BeforeAfterVamo() {
         {/* Mobile accordion */}
         <div className="md:hidden flex flex-col gap-3">
           {mergedRows.map((row, i) => (
-            <MobileRow key={i} row={row} />
+            <MobileRow key={i} row={row} id={`before-after-${i}`} />
           ))}
         </div>
 

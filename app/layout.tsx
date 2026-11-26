@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Inter } from "next/font/google";
 import { ContactModalProvider } from "@/components/ContactModalProvider";
 import { CookieConsent } from "@/components/CookieConsent";
+import { SkipLink } from "@/components/SkipLink";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <LanguageProvider>
+          <SkipLink />
           <ContactModalProvider>{children}</ContactModalProvider>
           <CookieConsent />
         </LanguageProvider>
