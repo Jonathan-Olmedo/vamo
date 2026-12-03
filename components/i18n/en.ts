@@ -214,7 +214,7 @@ export const en = {
         title: "Send money home instantly for $0.99.",
         description:
           "No hidden fees.",
-        imageAlt: "Flat-fee remittances - send money home for $1.99",
+        imageAlt: "Flat-fee remittances - send money home for $0.99",
       },
       {
         label: "Get Paid Directly",

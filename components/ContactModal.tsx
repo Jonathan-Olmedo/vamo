@@ -12,6 +12,13 @@ interface ContactModalProps {
   type: "worker" | "employer";
 }
 
+const validationMessageKeys = {
+  fullNameRequired: "contactModal.validation.fullNameRequired",
+  invalidEmail: "contactModal.validation.invalidEmail",
+  emailRequired: "contactModal.validation.emailRequired",
+  companyRequired: "contactModal.validation.companyRequired",
+} as const;
+
 export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -78,13 +85,13 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
   }, [isOpen, onClose]);
 
   const validationSchema = Yup.object({
-    name: Yup.string().required(t("contactModal.validation.fullNameRequired")),
+    name: Yup.string().required("fullNameRequired"),
     email: Yup.string()
-      .email(t("contactModal.validation.invalidEmail"))
-      .required(t("contactModal.validation.emailRequired")),
+      .email("invalidEmail")
+      .required("emailRequired"),
     company: isWorker
       ? Yup.string()
-      : Yup.string().required(t("contactModal.validation.companyRequired")),
+      : Yup.string().required("companyRequired"),
     phone: Yup.string(),
     message: Yup.string(),
   });
@@ -153,6 +160,18 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
 
   const hasError = (field: keyof typeof formik.values) =>
     Boolean(formik.touched[field] && formik.errors[field]);
+
+  const getErrorMessage = (field: keyof typeof formik.values) => {
+    const errorCode = formik.errors[field];
+    if (typeof errorCode !== "string") return "";
+
+    const translationKey =
+      validationMessageKeys[
+        errorCode as keyof typeof validationMessageKeys
+      ];
+
+    return translationKey ? t(translationKey) : errorCode;
+  };
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4">
@@ -237,7 +256,7 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                 />
                 {formik.touched.name && formik.errors.name && (
                   <p id="name-error" role="alert" className="mt-1.5 text-xs text-red-500">
-                    {formik.errors.name}
+                    {getErrorMessage("name")}
                   </p>
                 )}
               </div>
@@ -266,7 +285,7 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                 />
                 {formik.touched.email && formik.errors.email && (
                   <p id="email-error" role="alert" className="mt-1.5 text-xs text-red-500">
-                    {formik.errors.email}
+                    {getErrorMessage("email")}
                   </p>
                 )}
               </div>
@@ -300,7 +319,7 @@ export function ContactModal({ isOpen, onClose, type }: ContactModalProps) {
                 />
                 {formik.touched.company && formik.errors.company && (
                   <p id="company-error" role="alert" className="mt-1.5 text-xs text-red-500">
-                    {formik.errors.company}
+                    {getErrorMessage("company")}
                   </p>
                 )}
               </div>

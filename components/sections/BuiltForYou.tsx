@@ -53,7 +53,7 @@ export function BuiltForYou() {
             type="button"
             className="flex h-[48px] sm:h-[52px] items-center justify-center px-6 sm:px-7 rounded-full border-2 border-[#e1f2bd] text-[#e1f2bd] text-sm md:text-base hover:bg-[#e1f2bd] hover:text-[#1e2f59] transition-all whitespace-nowrap w-full sm:w-auto"
             style={{ fontWeight: 500 }}
-            onClick={() => openModal("worker")}
+            onClick={() => openModal("employer")}
           >
             {t("builtForYou.cta")}
           </button>

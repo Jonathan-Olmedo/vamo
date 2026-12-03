@@ -217,7 +217,7 @@ export const es = {
         description:
           "Sin cargos ocultos.",
         imageAlt:
-          "Remesas de tarifa fija - envía dinero a casa por $1.99",
+          "Remesas de tarifa fija - envía dinero a casa por $0.99",
       },
       {
         label: "Depósito directo",
